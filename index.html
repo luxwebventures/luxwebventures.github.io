@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Lux Web Ventures</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="Lux Web Ventures Ltd is an independent studio making games for iPhone and iPad, including Creaking Hinge.">
+<meta name="description" content="Lux Web Ventures Ltd is an independent studio making games and apps for iPhone and iPad, including Creaking Hinge, Glide and Babblewick.">
 <link rel="canonical" href="https://luxwebventures.com/">
 <link rel="icon" href="assets/lw-mark.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
@@ -13,7 +13,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Lux Web Ventures">
 <meta property="og:title" content="Lux Web Ventures">
-<meta property="og:description" content="Independent games for iPhone and iPad. Play Creaking Hinge, out now on the App Store.">
+<meta property="og:description" content="Independent games and apps for iPhone and iPad. Play Glide and Creaking Hinge, out now on the App Store.">
 <meta property="og:url" content="https://luxwebventures.com/">
 <meta property="og:image" content="https://luxwebventures.com/assets/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -31,7 +31,7 @@
 }
 </script>
 <style>
-  /* Layout: bright studio shell (logo bar, hero with icon stack), one dark "game world" feature card, then upcoming games, studio facts, legal footer. */
+  /* Layout: bright studio shell (logo bar, hero with icon stack), one feature card per released game in its own colours, then what is coming next, studio facts, legal footer. */
   :root {
     --paper: #fbf8ff;
     --surface: #ffffff;
@@ -102,8 +102,8 @@
   .tile img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   .tile.ch { left: 50%; top: 10px; transform: translateX(-50%) rotate(-4deg); z-index: 3; }
   .tile.glide { left: 4%; top: 96px; transform: rotate(-12deg); background: linear-gradient(160deg, #8fe3ff, var(--sky) 55%, #5b7dff); z-index: 2; }
-  .tile.farm { right: 4%; top: 104px; transform: rotate(10deg); background: linear-gradient(160deg, #ffe08a, #ffb35c 55%, var(--pink)); z-index: 1; }
-  .tile small { position: relative; background: rgba(255,255,255,.25); padding: 2px 10px; border-radius: 999px; font-size: 12px; letter-spacing: .04em; }
+  .tile.babble { right: 4%; top: 104px; transform: rotate(10deg); background: #c6dfe4; padding: 9px; z-index: 1; }
+  .tile small { position: relative; background: rgba(23,56,58,.82); padding: 2px 10px; border-radius: 999px; font-size: 12px; letter-spacing: .04em; }
   .tile svg { position: absolute; top: 34px; left: 50%; transform: translateX(-50%); width: 76px; height: 76px; opacity: .95; }
 
   /* Feature: Creaking Hinge in its own dark world */
@@ -150,8 +150,27 @@
   .studio-socials a:hover { border-color: var(--pink); }
   .studio-socials svg { width: 16px; height: 16px; }
 
-  /* Upcoming games */
-  .next { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+  /* Glide in its own dusk-sky world */
+  .feature + .feature { margin-top: 28px; }
+  .feature.sky { background: linear-gradient(160deg, #2f3763, #4a5385); color: #fff; box-shadow: 0 30px 70px -40px rgba(40, 45, 95, .8); --night-line: rgba(255, 255, 255, .24); --night-fg: #ffffff; --night-muted: #dfe1f4; --night: #2f3763; }
+  .feature.sky .feature-body { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: center; padding: 36px 40px; }
+  .feature.sky h3 { letter-spacing: 0; text-transform: none; font-size: 38px; }
+  .shots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  .shots img { width: 100%; border-radius: 14px; border: 1px solid var(--night-line); }
+
+  /* Coming next */
+  .next { display: grid; gap: 18px; }
+  .card.wide { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 32px; align-items: center; padding: 32px; }
+  .card.wide .app { display: flex; gap: 16px; align-items: center; }
+  .card.wide .app img { width: 72px; height: 72px; border-radius: 17px; }
+  .card.wide h3 { font-size: 26px; }
+  .card.wide .app p { margin-top: 2px; }
+  .card.wide .app + p { margin-top: 18px; }
+  .card.wide .phones { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; max-width: 420px; width: 100%; justify-self: center; }
+  .card.wide .phones img { width: 100%; border-radius: 20px; border: 1px solid var(--line); }
+  .plain { list-style: none; margin: 18px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .plain li { border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px; font-size: 14px; color: var(--muted); }
+  .more { display: inline-block; margin-top: 20px; font-weight: 600; text-decoration-color: var(--pink); text-underline-offset: 3px; }
   .card { background: var(--surface); border: 1px solid var(--line); border-radius: 22px; padding: 26px; display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 18px; align-items: start; }
   .card .mini { width: 64px; height: 64px; border-radius: 15px; display: grid; place-items: center; }
   .card .mini svg { width: 36px; height: 36px; }
@@ -183,7 +202,8 @@
     .tile svg { width: 60px; height: 60px; top: 24px; }
     .feature-body, .studio { grid-template-columns: minmax(0, 1fr); }
     .feature-body { padding: 4px 22px 26px; gap: 26px; }
-    .next { grid-template-columns: minmax(0, 1fr); }
+    .feature.sky .feature-body { grid-template-columns: minmax(0, 1fr); padding: 26px 22px; }
+    .card.wide { grid-template-columns: minmax(0, 1fr); padding: 26px; gap: 26px; }
     .pair { grid-template-columns: minmax(0, 1fr); gap: 0; }
     .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .videos { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
@@ -199,7 +219,7 @@
     .tile { transition: transform .5s cubic-bezier(.2,.8,.2,1); }
     .icons:hover .tile.ch { transform: translateX(-50%) rotate(0deg) translateY(-6px); }
     .icons:hover .tile.glide { transform: rotate(-16deg) translateX(-8px); }
-    .icons:hover .tile.farm { transform: rotate(14deg) translateX(8px); }
+    .icons:hover .tile.babble { transform: rotate(14deg) translateX(8px); }
   }
 </style>
 </head>
@@ -213,6 +233,7 @@
     </a>
     <nav aria-label="Main">
       <a href="#games">Games</a>
+      <a href="#babblewick">Babblewick</a>
       <a href="#studio">Studio</a>
       <a href="support.html">Support</a>
       <a href="#contact">Contact</a>
@@ -221,19 +242,13 @@
 
   <section class="hero">
     <div>
-      <div class="eyebrow">Independent games studio</div>
+      <div class="eyebrow">Independent games and apps studio</div>
       <h1>Games you play with the <em>whole phone.</em></h1>
-      <p>We make small, inventive games for iPhone and iPad. Fold it, tilt it or just tap: every game plays on any iPhone, and goes further on a foldable.</p>
+      <p>We make small, inventive games for iPhone and iPad. Fold it, tilt it or just tap: every game plays on any iPhone, and goes further on a foldable. Next up is Babblewick, our first app for new parents.</p>
     </div>
     <div class="icons" aria-hidden="true">
-      <div class="tile glide">
-        <svg viewBox="0 0 48 48" fill="none"><path d="M6 24 42 10 30 40l-6-12z" fill="#fff"/><path d="M24 28 42 10" stroke="#3fc5e8" stroke-width="2"/></svg>
-        <small>Soon</small>
-      </div>
-      <div class="tile farm">
-        <svg viewBox="0 0 48 48" fill="none"><path d="M18 6h12v6l4 6v22a2 2 0 0 1-2 2H16a2 2 0 0 1-2-2V18l4-6z" fill="#fff"/><path d="M14 24h20" stroke="#ffb35c" stroke-width="3"/></svg>
-        <small>Soon</small>
-      </div>
+      <div class="tile glide"><img src="assets/glide-icon.jpg" alt="" width="168" height="168"></div>
+      <div class="tile babble"><img src="assets/babblewick-icon.png" alt="" width="168" height="168"><small>Soon</small></div>
       <div class="tile ch"><img src="assets/creaking-hinge-icon.png" alt="" width="168" height="168"></div>
     </div>
   </section>
@@ -246,7 +261,42 @@
         <h2>Out now</h2>
       </div>
 
-      <article class="feature" aria-labelledby="ch-title">
+      <article class="feature sky" id="glide" aria-labelledby="glide-title">
+        <div class="feature-body">
+          <div class="copy">
+            <div class="app">
+              <img src="assets/glide-icon.jpg" alt="Glide app icon" width="72" height="72">
+              <div>
+                <h3 id="glide-title">Glide</h3>
+                <p class="tag">A calm paper plane escape</p>
+              </div>
+            </div>
+            <p>Throw a paper plane and let it drift. Ease down into a valley, lift over the next hill, and float on the warm air rising under the clouds, from dawn to golden hour to a starlit night.</p>
+            <ul class="facts">
+              <li>100 levels</li>
+              <li>10 worlds</li>
+              <li>Endless Zen mode</li>
+              <li>iPhone and iPad</li>
+              <li>Real hinge on iPhone Duo</li>
+            </ul>
+            <div class="actions">
+              <a class="btn store" href="https://apps.apple.com/app/id6830319172">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.3 1.2 9.7.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.1-.8 1.5 0 1.9.8 3.2.8 1.3 0 2.1-1.2 2.9-2.4.9-1.3 1.3-2.6 1.3-2.7-.1 0-2.5-.9-2.4-3.9zM14 5.5c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1.1.1 2.1-.6 2.8-1.4z"/></svg>
+                Download on the App Store
+              </a>
+              <a class="btn ghost" href="support.html#glide">Help</a>
+              <a class="btn ghost" href="privacy.html#glide">Privacy</a>
+            </div>
+          </div>
+          <div class="shots">
+            <img src="assets/glide-screen-1.jpg" alt="Glide: a paper plane drifting at dawn towards a low sun." width="720" height="960" loading="lazy">
+            <img src="assets/glide-screen-2.jpg" alt="Glide: lavender hills, with bubbles to pop and warm air rising." width="720" height="960" loading="lazy">
+            <img src="assets/glide-screen-3.jpg" alt="Glide: a misty forest world in golden light, with a bird ahead." width="720" height="960" loading="lazy">
+          </div>
+        </div>
+      </article>
+
+      <article class="feature" id="creaking-hinge" aria-labelledby="ch-title">
         <img class="banner" src="assets/creaking-hinge-banner.jpg" alt="A dark door, slightly open, with a pale figure waiting in the gap of light." width="1600" height="686">
         <div class="feature-body">
           <div class="copy">
@@ -335,13 +385,27 @@
         <h2 id="next-title">Coming next</h2>
       </div>
       <div class="next">
-        <article class="card">
-          <div class="mini" style="background: linear-gradient(160deg, #8fe3ff, var(--sky) 55%, #5b7dff)" aria-hidden="true">
-            <svg viewBox="0 0 48 48" fill="none"><path d="M6 24 42 10 30 40l-6-12z" fill="#fff"/></svg>
-          </div>
+        <article class="card wide" id="babblewick">
           <div>
-            <h3>Glide <span class="badge">In development</span></h3>
-            <p>Flick, glide and ride the air under the clouds. Steer with the hinge on iPhone Duo, with tilt, or by touch on any iPhone.</p>
+            <div class="app">
+              <img src="assets/babblewick-icon.png" alt="Babblewick app icon" width="72" height="72">
+              <div>
+                <h3>Babblewick <span class="badge">Coming soon</span></h3>
+                <p>A baby tracker for iPhone</p>
+              </div>
+            </div>
+            <p>So you don't have to remember it all at 3am. Log feeds, sleep and nappies in a tap, share one log with your partner, and keep the small moments in your baby's story.</p>
+            <ul class="plain">
+              <li>No accounts</li>
+              <li>No adverts or tracking</li>
+              <li>Your log is never sent to us</li>
+              <li>UK App Store</li>
+            </ul>
+            <a class="more" href="babblewick.html">Babblewick help and privacy</a>
+          </div>
+          <div class="phones">
+            <img src="assets/babblewick-screen-1.jpg" alt="Babblewick: a story page for a made-up baby called Robin, 8 weeks old, with a cartoon baby." width="560" height="1059" loading="lazy">
+            <img src="assets/babblewick-screen-2.jpg" alt="Babblewick: a day of feeds, sleeps and nappies in the history." width="560" height="1059" loading="lazy">
           </div>
         </article>
         <article class="card">
@@ -362,11 +426,11 @@
       <div>
         <div class="eyebrow">The studio</div>
         <h2>Small team, fair games.</h2>
-        <p>Lux Web Ventures Ltd is an independent studio that designs, builds and publishes games for Apple devices. We try to make games we'd want to play ourselves, and to treat players fairly.</p>
+        <p>Lux Web Ventures Ltd is an independent studio that designs, builds and publishes games and apps for Apple devices. We try to make games we'd want to play ourselves, and to treat players fairly.</p>
         <ul class="promises">
           <li>Every game plays fully on any iPhone. Foldable features are a bonus, never a paywall.</li>
-          <li><span>Our games don't collect personal information themselves. Read the <a href="privacy.html">privacy policy</a>.</span></li>
-          <li>Ads can be removed with one purchase, and purchases restore on any of your devices.</li>
+          <li><span>Our games don't collect personal information themselves. Read the <a href="privacy.html">privacy policy</a>. Babblewick has no ads, and <a href="babblewick.html#privacy">its own policy</a>.</span></li>
+          <li>Ads in our games can be removed with one purchase, and purchases restore on any of your devices.</li>
         </ul>
       </div>
       <aside class="contact" id="contact" aria-label="Contact">
