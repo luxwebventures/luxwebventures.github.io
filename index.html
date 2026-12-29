@@ -158,19 +158,19 @@
   .shots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
   .shots img { width: 100%; border-radius: 14px; border: 1px solid var(--night-line); }
 
+  /* Babblewick in its own calm teal */
+  .feature.baby { background: #17383a; color: #eef6f3; box-shadow: 0 30px 70px -40px rgba(10, 45, 45, .8); --night-line: rgba(238, 246, 243, .2); --night-fg: #eef6f3; --night-muted: #bdd3cf; --night: #17383a; }
+  .feature.baby .feature-body { padding-top: 36px; }
+  .feature.baby h3 { font-family: var(--display); font-weight: 750; letter-spacing: -.01em; text-transform: none; }
+  .feature.baby .tag { font-family: var(--font); font-style: normal; font-size: 17px; }
+  .feature.baby .btn.store { background: #f6b73c; color: #17383a; }
+  .feature.baby .strip img { width: min(216px, 62%); border-radius: 18px; }
+  .benefits { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px 28px; }
+  .benefits li { color: var(--night-muted); font-size: 15px; line-height: 1.5; }
+  .benefits strong { display: block; color: var(--night-fg); font-size: 16px; }
+
   /* Coming next */
   .next { display: grid; gap: 18px; }
-  .card.wide { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 32px; align-items: center; padding: 32px; }
-  .card.wide .app { display: flex; gap: 16px; align-items: center; }
-  .card.wide .app img { width: 72px; height: 72px; border-radius: 17px; }
-  .card.wide h3 { font-size: 26px; }
-  .card.wide .app p { margin-top: 2px; }
-  .card.wide .app + p { margin-top: 18px; }
-  .card.wide .phones { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; max-width: 420px; width: 100%; justify-self: center; }
-  .card.wide .phones img { width: 100%; border-radius: 20px; border: 1px solid var(--line); }
-  .plain { list-style: none; margin: 18px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
-  .plain li { border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px; font-size: 14px; color: var(--muted); }
-  .more { display: inline-block; margin-top: 20px; font-weight: 600; text-decoration-color: var(--pink); text-underline-offset: 3px; }
   .card { background: var(--surface); border: 1px solid var(--line); border-radius: 22px; padding: 26px; display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 18px; align-items: start; }
   .card .mini { width: 64px; height: 64px; border-radius: 15px; display: grid; place-items: center; }
   .card .mini svg { width: 36px; height: 36px; }
@@ -203,7 +203,7 @@
     .feature-body, .studio { grid-template-columns: minmax(0, 1fr); }
     .feature-body { padding: 4px 22px 26px; gap: 26px; }
     .feature.sky .feature-body { grid-template-columns: minmax(0, 1fr); padding: 26px 22px; }
-    .card.wide { grid-template-columns: minmax(0, 1fr); padding: 26px; gap: 26px; }
+    .benefits { grid-template-columns: minmax(0, 1fr); }
     .pair { grid-template-columns: minmax(0, 1fr); gap: 0; }
     .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .videos { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
@@ -255,6 +255,64 @@
 </div>
 
 <main>
+  <section class="section" aria-labelledby="soon-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="soon-title">Launching soon</h2>
+      </div>
+
+      <article class="feature baby" id="babblewick" aria-labelledby="bw-title">
+        <div class="feature-body">
+          <div class="copy">
+            <div class="app">
+              <img src="assets/babblewick-icon.png" alt="Babblewick app icon" width="72" height="72">
+              <div>
+                <h3 id="bw-title">Babblewick</h3>
+                <p class="tag">A baby tracker for iPhone</p>
+              </div>
+            </div>
+            <p>So you don't have to remember it all at 3am. Log your baby's day in a tap, share it with your partner, and keep the small moments along the way.</p>
+            <ul class="facts">
+              <li>Free to download</li>
+              <li>No accounts</li>
+              <li>No adverts or tracking</li>
+              <li>iPhone</li>
+              <li>UK App Store</li>
+            </ul>
+            <div class="actions">
+              <span class="btn store">Coming soon to the App Store</span>
+              <a class="btn ghost" href="babblewick.html#support">Help</a>
+              <a class="btn ghost" href="babblewick.html#privacy">Privacy</a>
+            </div>
+          </div>
+          <div class="block">
+            <h4 class="kicker">Screenshots</h4>
+            <div class="strip" tabindex="0" aria-label="Babblewick screenshots, scroll sideways">
+              <img src="assets/babblewick-screen-1.jpg" alt="Babblewick: a story page for a made-up baby called Robin, with a cartoon baby." width="600" height="1146" loading="lazy">
+              <img src="assets/babblewick-screen-2.jpg" alt="Babblewick: a day of feeds, sleeps and nappies in the history." width="600" height="1146" loading="lazy">
+              <img src="assets/babblewick-screen-3.jpg" alt="Babblewick: logging a breastfeed or a bottle." width="600" height="1146" loading="lazy">
+              <img src="assets/babblewick-screen-4.jpg" alt="Babblewick: the safer sleep guide." width="600" height="1146" loading="lazy">
+              <img src="assets/babblewick-screen-5.jpg" alt="Babblewick: what to wear for the room temperature." width="600" height="1146" loading="lazy">
+              <img src="assets/babblewick-screen-6.jpg" alt="Babblewick: a chart of the weights you log." width="600" height="1146" loading="lazy">
+            </div>
+          </div>
+          <div class="block">
+            <h4 class="kicker">What it does</h4>
+            <ul class="benefits">
+              <li><strong>Log it in a tap</strong> Feeds, sleep, nappies and weight, all in one place.</li>
+              <li><strong>Share one log</strong> Straight from phone to phone. It's never sent to us.</li>
+              <li><strong>Ideas when your baby cries</strong> Rough guesses from your own log, and things to try.</li>
+              <li><strong>Guides for each age</strong> Safer sleep, milk, clothing and what to expect.</li>
+              <li><strong>UK dates</strong> When vaccines and check-ups are due.</li>
+              <li><strong>Your baby's story</strong> The small moments, kept with photos and words.</li>
+            </ul>
+            <p class="note">An optional Family plan adds more, such as when the next night feed might come. Babblewick gives general information, not medical advice. If you're worried, call 111, your GP or 999.</p>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
   <section class="section" id="games">
     <div class="wrap">
       <div class="section-head">
@@ -385,29 +443,6 @@
         <h2 id="next-title">Coming next</h2>
       </div>
       <div class="next">
-        <article class="card wide" id="babblewick">
-          <div>
-            <div class="app">
-              <img src="assets/babblewick-icon.png" alt="Babblewick app icon" width="72" height="72">
-              <div>
-                <h3>Babblewick <span class="badge">Coming soon</span></h3>
-                <p>A baby tracker for iPhone</p>
-              </div>
-            </div>
-            <p>So you don't have to remember it all at 3am. Log feeds, sleep and nappies in a tap, share one log with your partner, and keep the small moments in your baby's story.</p>
-            <ul class="plain">
-              <li>No accounts</li>
-              <li>No adverts or tracking</li>
-              <li>Your log is never sent to us</li>
-              <li>UK App Store</li>
-            </ul>
-            <a class="more" href="babblewick.html">Babblewick help and privacy</a>
-          </div>
-          <div class="phones">
-            <img src="assets/babblewick-screen-1.jpg" alt="Babblewick: a story page for a made-up baby called Robin, 8 weeks old, with a cartoon baby." width="560" height="1059" loading="lazy">
-            <img src="assets/babblewick-screen-2.jpg" alt="Babblewick: a day of feeds, sleeps and nappies in the history." width="560" height="1059" loading="lazy">
-          </div>
-        </article>
         <article class="card">
           <div class="mini" style="background: linear-gradient(160deg, #ffe08a, #ffb35c 55%, var(--pink))" aria-hidden="true">
             <svg viewBox="0 0 48 48" fill="none"><path d="M18 6h12v6l4 6v22a2 2 0 0 1-2 2H16a2 2 0 0 1-2-2V18l4-6z" fill="#fff"/></svg>
